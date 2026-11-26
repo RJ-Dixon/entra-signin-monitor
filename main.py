@@ -9,6 +9,8 @@ def main():
 
     signins = get_signins()
 
+    save_report(signins, "reports/raw_signins.json")
+
     valid_signins, rejected_records = validate_signins(signins)
 
     rapid_failures = detect_rapid_failures(
