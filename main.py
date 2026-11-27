@@ -6,10 +6,14 @@ from reporting import build_report, save_report
 def main():
     threshold = 2
     window_minutes = 5
+    retrieval_period = 1
 
-    signins = get_signins()
+    signins = get_signins(retrieval_period)
 
-    save_report(signins, "reports/raw_signins.json")
+    if retrieval_period == 1:
+        save_report(signins, "reports/raw_signins.json")
+    else:
+        save_report(signins, f"reports/raw_signins_{retrieval_period}d.json")
 
     valid_signins, rejected_records = validate_signins(signins)
 

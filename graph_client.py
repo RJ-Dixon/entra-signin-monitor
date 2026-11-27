@@ -41,11 +41,14 @@ def fetch_signin_pages(token, params):
 
     return all_signins
 
-def get_signins():
+def get_signins(days=1):
+    if not 1 <= days <= 30:
+        raise ValueError("Retrieval period must be between 1 and 30")
+    
     token = get_access_token()
 
     t1 = datetime.now(timezone.utc)
-    td = timedelta(hours=24)
+    td = timedelta(days=days)
     t2 = t1 - td
     timestamp = t2.isoformat().replace("+00:00", "Z")
 
